@@ -1,0 +1,82 @@
+{
+  "consultas_catalogo_filas": {
+    "entrega1\\sql\\01_schemas.sql": 6,
+    "entrega1\\sql\\02_tables_views.sql": 91,
+    "entrega1\\sql\\03_columns.sql": 486,
+    "entrega1\\sql\\04_primary_keys.sql": 102,
+    "entrega1\\sql\\05_foreign_keys.sql": 91,
+    "entrega1\\sql\\06_unique_constraints.sql": 1,
+    "entrega1\\sql\\07_check_constraints.sql": 89,
+    "entrega1\\sql\\08_indexes.sql": 123,
+    "entrega1\\sql\\09_user_defined_types.sql": 6,
+    "entrega1\\sql\\10_xml_hierarchyid_columns.sql": 12,
+    "entrega1\\sql\\11_extended_properties.sql": 1007,
+    "entrega1\\sql\\12_seguimiento_pedido.sql": 3,
+    "entrega2\\sql\\01_databases.sql": 6,
+    "entrega2\\sql\\02_tablas_bodega.sql": 1,
+    "entrega2\\sql\\03_tablas_filas.sql": 31,
+    "entrega2\\sql\\04_columnas.sql": 359,
+    "entrega2\\sql\\05_primary_keys.sql": 35,
+    "entrega2\\sql\\06_foreign_keys.sql": 45,
+    "entrega2\\sql\\07_cifras_globales.sql": 5,
+    "entrega2\\sql\\08_gran_fact_adi_productdesc.sql": 1,
+    "entrega2\\sql\\09_gran_fact_callcenter.sql": 1,
+    "entrega2\\sql\\10_gran_fact_currencyrate.sql": 1,
+    "entrega2\\sql\\11_gran_fact_finance.sql": 1,
+    "entrega2\\sql\\12_gran_fact_internetsales.sql": 1,
+    "entrega2\\sql\\13_gran_fact_internetsalesreason.sql": 1,
+    "entrega2\\sql\\14_gran_fact_productinventory.sql": 1,
+    "entrega2\\sql\\15_gran_fact_resellersales.sql": 1,
+    "entrega2\\sql\\16_gran_fact_salesquota.sql": 1,
+    "entrega2\\sql\\17_gran_fact_surveyresponse.sql": 1,
+    "entrega2\\sql\\18_gran_fact_surveyresponse_natural.sql": 1,
+    "entrega2\\sql\\19_rangos_medidas_tasa.sql": 6,
+    "entrega2\\sql\\20_scd_columnas.sql": 9,
+    "entrega2\\sql\\21_scd_dimemployee_versiones.sql": 5,
+    "entrega2\\sql\\22_scd_dimproduct_versiones.sql": 77,
+    "entrega2\\sql\\23_claves_sustitutas_negocio.sql": 41,
+    "entrega2\\sql\\24_jerarquia_producto.sql": 4,
+    "entrega2\\sql\\25_dimproduct_conteos.sql": 1,
+    "entrega2\\sql\\26_matriz_bus.sql": 35
+  },
+  "controles": [
+    {
+      "canal": "Internet",
+      "pedidos": 1837,
+      "lineas": 4264,
+      "unidades": 4264,
+      "venta_neta": "1244425.440500",
+      "seleccion": "2013 Northwest"
+    },
+    {
+      "canal": "Revendedores",
+      "pedidos": 216,
+      "lineas": 3493,
+      "unidades": 13188,
+      "venta_neta": "4770749.295336",
+      "seleccion": "2013 Northwest"
+    },
+    {
+      "canal": "Internet",
+      "pedidos": 27659,
+      "lineas": 60398,
+      "unidades": 60398,
+      "venta_neta": "29358677.220700",
+      "seleccion": "Total"
+    },
+    {
+      "canal": "Revendedores",
+      "pedidos": 3806,
+      "lineas": 60919,
+      "unidades": 214516,
+      "venta_neta": "80487704.179188",
+      "seleccion": "Total"
+    }
+  ],
+  "pedido": 51178,
+  "lineas_pedido": 3,
+  "motivos": 2,
+  "neto_pedido": "2334.970000",
+  "impuesto_pedido": "186.7976",
+  "flete_pedido": "58.3743"
+}

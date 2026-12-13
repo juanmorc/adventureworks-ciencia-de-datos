@@ -1,0 +1,22 @@
+[
+  {
+    "canal": "Internet",
+    "pedidos_origen": 27659,
+    "pedidos_cargados": 27659,
+    "lineas_origen": 60398,
+    "lineas_cargadas": 60398,
+    "importe_origen": "29358677.220700",
+    "importe_cargado": "29358677.220700",
+    "cargado_en": "2026-12-13T15:42:21.106595-05:00"
+  },
+  {
+    "canal": "Revendedores",
+    "pedidos_origen": 3806,
+    "pedidos_cargados": 3806,
+    "lineas_origen": 60919,
+    "lineas_cargadas": 60919,
+    "importe_origen": "80487704.179188",
+    "importe_cargado": "80487704.179188",
+    "cargado_en": "2026-12-13T15:42:21.106595-05:00"
+  }
+]

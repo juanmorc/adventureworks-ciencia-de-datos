@@ -1,0 +1,164 @@
+{
+  "esquema": "adventureworks_dw",
+  "tablas": 31,
+  "claves_primarias": 28,
+  "claves_foraneas": 44,
+  "filas": 1060820,
+  "conciliacion": [
+    {
+      "tabla": "AdventureWorksDWBuildVersion",
+      "sql_server": 1,
+      "postgresql": 1
+    },
+    {
+      "tabla": "DatabaseLog",
+      "sql_server": 96,
+      "postgresql": 96
+    },
+    {
+      "tabla": "DimAccount",
+      "sql_server": 99,
+      "postgresql": 99
+    },
+    {
+      "tabla": "DimCurrency",
+      "sql_server": 105,
+      "postgresql": 105
+    },
+    {
+      "tabla": "DimCustomer",
+      "sql_server": 18484,
+      "postgresql": 18484
+    },
+    {
+      "tabla": "DimDate",
+      "sql_server": 3652,
+      "postgresql": 3652
+    },
+    {
+      "tabla": "DimDepartmentGroup",
+      "sql_server": 7,
+      "postgresql": 7
+    },
+    {
+      "tabla": "DimEmployee",
+      "sql_server": 296,
+      "postgresql": 296
+    },
+    {
+      "tabla": "DimGeography",
+      "sql_server": 655,
+      "postgresql": 655
+    },
+    {
+      "tabla": "DimOrganization",
+      "sql_server": 14,
+      "postgresql": 14
+    },
+    {
+      "tabla": "DimProduct",
+      "sql_server": 606,
+      "postgresql": 606
+    },
+    {
+      "tabla": "DimProductCategory",
+      "sql_server": 4,
+      "postgresql": 4
+    },
+    {
+      "tabla": "DimProductSubcategory",
+      "sql_server": 37,
+      "postgresql": 37
+    },
+    {
+      "tabla": "DimPromotion",
+      "sql_server": 16,
+      "postgresql": 16
+    },
+    {
+      "tabla": "DimReseller",
+      "sql_server": 701,
+      "postgresql": 701
+    },
+    {
+      "tabla": "DimSalesReason",
+      "sql_server": 10,
+      "postgresql": 10
+    },
+    {
+      "tabla": "DimSalesTerritory",
+      "sql_server": 11,
+      "postgresql": 11
+    },
+    {
+      "tabla": "DimScenario",
+      "sql_server": 3,
+      "postgresql": 3
+    },
+    {
+      "tabla": "FactAdditionalInternationalProductDescription",
+      "sql_server": 15168,
+      "postgresql": 15168
+    },
+    {
+      "tabla": "FactCallCenter",
+      "sql_server": 120,
+      "postgresql": 120
+    },
+    {
+      "tabla": "FactCurrencyRate",
+      "sql_server": 14264,
+      "postgresql": 14264
+    },
+    {
+      "tabla": "FactFinance",
+      "sql_server": 39409,
+      "postgresql": 39409
+    },
+    {
+      "tabla": "FactInternetSales",
+      "sql_server": 60398,
+      "postgresql": 60398
+    },
+    {
+      "tabla": "FactInternetSalesReason",
+      "sql_server": 64515,
+      "postgresql": 64515
+    },
+    {
+      "tabla": "FactProductInventory",
+      "sql_server": 776286,
+      "postgresql": 776286
+    },
+    {
+      "tabla": "FactResellerSales",
+      "sql_server": 60855,
+      "postgresql": 60855
+    },
+    {
+      "tabla": "FactSalesQuota",
+      "sql_server": 163,
+      "postgresql": 163
+    },
+    {
+      "tabla": "FactSurveyResponse",
+      "sql_server": 2727,
+      "postgresql": 2727
+    },
+    {
+      "tabla": "NewFactCurrencyRate",
+      "sql_server": 50,
+      "postgresql": 50
+    },
+    {
+      "tabla": "ProspectiveBuyer",
+      "sql_server": 2059,
+      "postgresql": 2059
+    },
+    {
+      "tabla": "sysdiagrams",
+      "sql_server": 9,
+      "postgresql": 9
+    }
+  ]
+}
