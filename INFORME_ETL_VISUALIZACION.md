@@ -10,6 +10,11 @@ lang: es
 
 **Grupo:** Jhon Antony Murillo Olave · Juan Manuel Moreno Correa · Jaider Bermudez Giron
 
+**Contenido:** 1 Resumen · 2 Diseño de los *data marts* (dimensiones y medidas) ·
+3 El ETL paso a paso · 4 Validación del resultado · 5 Módulo de visualización ·
+6 Análisis de los resultados y conclusiones · 7 Migración conservada ·
+8 Limitaciones y mejoras · 9 Archivos de esta entrega · 10 Referencias
+
 ## 1. Resumen
 
 La solución construye, desde la base operacional `AdventureWorks2022`
@@ -75,7 +80,7 @@ La ciudad y el país de **envío** (`ship_city`, `ship_country`) van
 desnormalizados en el hecho, tomados de la dirección de envío de la orden.
 Las claves son las **naturales de la fuente** (enteras y estables en
 AdventureWorks): se documenta como limitación no usar claves suplentes
-ni SCD en las dimensiones de esta versión (ver §7).
+ni SCD en las dimensiones de esta versión (ver §8).
 
 ### 2.2 Medidas de cada tabla de hechos
 
@@ -180,7 +185,62 @@ Para regenerar el proyecto PBIP se ejecutan, en orden,
 control SSMS y detalle de un pedido con motivos) se repite con
 `python entrega5/verificar.py`.
 
-## 6. Migración de la bodega oficial (entrega 3, conservada como referencia)
+## 6. Análisis de los resultados y conclusiones
+
+### 6.1 Análisis de los resultados
+
+Sobre los datos ya conciliados (§4), el tablero permite responder preguntas
+de negocio sin volver a la OLTP. Los hallazgos principales de la corrida de
+referencia son:
+
+- **El canal revendedor concentra el valor, el de Internet concentra los
+  pedidos.** Revendedores aporta el **73,3 %** de las ventas
+  (80 487 704,18 sobre un total de 109 846 381,40) con solo 3 806 pedidos,
+  mientras Internet aporta el 26,7 % (29 358 677,22) con 27 659 pedidos. El
+  **ticket promedio** lo confirma: **21 147,58** por pedido de revendedor
+  frente a **1 061,45** en Internet —la operación mayorista vende mucho
+  menos seguido y mucho más grande—.
+- **La intensidad por línea es distinta.** Internet mueve 60 398 unidades en
+  60 398 líneas (1,0 por línea: compras individuales); revendedores mueve
+  214 516 unidades en 60 919 líneas (**3,52 por línea**: pedidos de tienda
+  con varias unidades del mismo producto).
+- **Internet creció fuerte entre años completos.** Por fecha de pedido,
+  Internet pasó de 3 863 120,21 en 2011 (año parcial, desde el 31-may) a
+  6 390 599,95 en 2012 y a **10 732 127,33 en 2013 (+67,9 % frente a 2012)**;
+  2014 (8 372 829,73) es parcial —los pedidos llegan al 30-jun— y no es
+  comparable en bruto. La página *Resumen* del informe muestra esta
+  tendencia mensual por canal.
+- **Un corte de territorio lo ilustra.** En 2013, *Northwest* sumó 1 837
+  pedidos y 1 244 425,44 en Internet, y 216 pedidos y 4 770 749,30 en
+  revendedores (4,2 % y 5,9 % de las ventas de su canal, respectivamente):
+  el mismo patrón —pocos pedidos, mucho valor— se repite por territorio.
+- **Los motivos no inflan las ventas.** Internet registra 64 515
+  asociaciones línea×motivo en el puente; como el conteo de pedidos se hace
+  con `DISTINCTCOUNT` sobre el pedido, un pedido con varios motivos cuenta
+  una sola vez en los KPI (verificado con el pedido de control de §4).
+
+### 6.2 Conclusiones
+
+1. **El ETL cumple el enunciado de la entrega 4**: construye desde la OLTP
+   los dos *data marts* con grano de línea de pedido, dimensiones conformadas
+   compartidas y las medidas documentadas en §2, y lo hace **sin perder ni
+   duplicar una sola línea** (conciliación exacta por canal, §4).
+2. **La carga es segura y repetible**: una sola transacción en PostgreSQL con
+   reversión ante cualquier falla, reparto de impuesto/flete exacto por
+   pedido y evidencia reproducible (`conciliacion.json`).
+3. **La visualización (entrega 5) responde el análisis pedido**: filtros,
+   KPI en grande y detalle por año, categoría, territorio y canal, más la
+   página de auditoría que contrasta el ETL contra la OLTP y contra la
+   bodega oficial (diferencia de 64 líneas de revendedores explicada).
+4. **La migración conservada** (§7) deja una copia completa y conciliada de
+   la bodega oficial en PostgreSQL, útil como referencia de los demás
+   procesos (inventario, finanzas, metas) que el tablero explota.
+5. **Las limitaciones son conocidas y tienen mejora definida** (§8):
+   dimensiones mínimas sin suplentes ni SCD, costo no histórico, PBIX
+   importado como foto y carga completa en vez de incremental. Ninguna
+   afecta la conciliación de ventas, que es el resultado central.
+
+## 7. Migración de la bodega oficial (entrega 3, conservada como referencia)
 
 Aunque la entrega 3 fue eliminada del cronograma en clase, la migración se
 conservó porque las páginas complementarias del informe y la auditoría la
@@ -194,7 +254,7 @@ viaja en `AdventureWorks_PostgreSQL.dump` y se restaura con:
 pg_restore --no-owner --no-privileges --exit-on-error -d NOMBRE_BASE AdventureWorks_PostgreSQL.dump
 ```
 
-## 7. Limitaciones y mejoras
+## 8. Limitaciones y mejoras
 
 - **Dimensiones mínimas y claves naturales.** `dim_customer` solo guarda el
   identificador (sin atributos demográficos) y ninguna dimensión usa clave
@@ -215,7 +275,7 @@ pg_restore --no-owner --no-privileges --exit-on-error -d NOMBRE_BASE AdventureWo
 - La carga es **completa y repetible** (reemplaza el esquema en transacción),
   no incremental; la mejora es usar `ModifiedDate` como marca de agua.
 
-## 8. Archivos de esta entrega
+## 9. Archivos de esta entrega
 
 | Ruta | Contenido |
 |---|---|
@@ -227,3 +287,29 @@ pg_restore --no-owner --no-privileges --exit-on-error -d NOMBRE_BASE AdventureWo
 | `entrega5/verificar.py` · `verificacion.json` · `control_ssms.sql` | Verificación cruzada SSMS ↔ Power BI |
 | `entrega3/migrar_bodega.py` · `conciliacion.json` | Migración de la bodega oficial y su conciliación |
 | `INFORME_ETL_VISUALIZACION.md` | Este informe (entregas 4 y 5) |
+
+## 10. Referencias y anexos
+
+**Referencias**
+
+- Kimball, R. y Ross, M. (2013). *The Data Warehouse Toolkit* (3.ª ed.).
+  Cuatro pasos de diseño dimensional (§2), dimensiones conformadas y tipos
+  de hechos/medidas.
+- Microsoft. *AdventureWorks sample databases*: documentación oficial de
+  descarga e instalación de `AdventureWorks2022` y `AdventureWorksDW2022`
+  (enlace en el `README.md` raíz).
+- PostgreSQL. *Documentación oficial*: particionado declarativo por lista,
+  bloqueo advisory y comportamiento transaccional usados en `entrega4/`.
+- Microsoft. *Documentación de Power BI*: informes PBIP/PBIX, modo Import y
+  medidas DAX (`DISTINCTCOUNT`, `DIVIDE`) usados en `entrega5/`.
+
+**Anexos en este repositorio**
+
+- Diagramas estrella de los procesos de la bodega oficial (entrega 2):
+  `entrega2/diagramas/estrella_ventas_internet.svg` y
+  `estrella_ventas_revendedor.svg` (los dos *marts* de este informe), junto
+  con la matriz de bus en `entrega2/informe/`.
+- Consultas de exploración de la OLTP y de la bodega: `entrega1/sql/` y
+  `entrega2/sql/`.
+- Evidencia de corridas: `entrega4/conciliacion.json`,
+  `entrega3/conciliacion.json` y `entrega5/verificacion.json`.
