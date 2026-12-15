@@ -1,5 +1,8 @@
 # ETL de ventas de AdventureWorks
 
+> Diseño (dimensiones, grano y medidas), transformaciones y validación de esta
+> entrega, junto con el módulo de visualización: [`../INFORME_ETL_VISUALIZACION.md`](../INFORME_ETL_VISUALIZACION.md).
+
 En Windows, abre [Abrir ETL.cmd](Abrir%20ETL.cmd). Para instalar y ejecutar desde esta carpeta con Python 3.12 o posterior:
 
     python -m pip install -r requirements.txt

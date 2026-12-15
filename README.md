@@ -2,6 +2,14 @@
 
 Código del proyecto de Introducción a Ciencia de Datos. La migración copia la bodega dimensional de SQL Server a PostgreSQL. El ETL construye los datamarts de Internet y revendedores desde la base operacional.
 
+## Documentación principal
+
+| Documento | Qué contiene |
+|---|---|
+| [`INFORME_ETL_VISUALIZACION.md`](INFORME_ETL_VISUALIZACION.md) | **Informe de las entregas 4 y 5**: diseño de los *data marts*, dimensiones y medidas, el ETL paso a paso, validación de la carga y descripción del informe Power BI |
+| [`entrega4/README.md`](entrega4/README.md) | Cómo correr el ETL y sus controles |
+| [`entrega5/README.md`](entrega5/README.md) | Páginas del informe Power BI y cómo regenerarlo/verificarlo |
+
 ## Reproducción
 
 1. Restaure AdventureWorks2022 y AdventureWorksDW2022 en SQL Server. Los respaldos de ejemplo están disponibles en la [documentación de Microsoft](https://learn.microsoft.com/sql/samples/adventureworks-install-configure). Ejecute las consultas de entrega1/sql y entrega2/sql desde SSMS.
